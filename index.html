@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MET-CONTROL PLATINUM | Elite Prevention System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #ff3131;
+            --deep-black: #050505;
+            --surface-gray: #121212;
+            --pure-white: #ffffff;
+            --text-silver: #f8f9fa;
+            --accent-cyan: #00f2ff;
+        }
+
+        /* --- GLOBAL RESET & SCROLL --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--deep-black); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 10px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-black);
+            color: var(--pure-white) !important;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* FUERZA DE COLOR BLANCO EN TODO EL TEXTO */
+        h1, h2, h3, h4, h5, h6, p, span, div, label, input, textarea, .nav-link {
+            color: var(--pure-white) !important;
+        }
+
+        /* --- NAVEGACIÓN PROFESIONAL --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--primary-red);
+            padding: 1.5rem 0;
+            z-index: 2000;
+        }
+        .navbar-brand { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -1px; }
+        .nav-link { font-weight: 700; text-transform: uppercase; margin: 0 15px; font-size: 0.85rem; }
+        .nav-link:hover { color: var(--primary-red) !important; }
+
+        /* --- CARRUSEL ELITE (HU01 - Corrección de Espaciado) --- */
+        .hero-carousel .carousel-item {
+            height: 100vh;
+            min-height: 700px;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, var(--deep-black) 90%);
+        }
+        .carousel-caption {
+            top: 25% !important; 
+            text-align: left;
+            max-width: 900px;
+            padding-left: 5%;
+        }
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 3.5rem; /* ESPACIO AUMENTADO */
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.9);
+        }
+        .hero-title span { color: var(--primary-red); }
+        
+        .hero-description {
+            font-size: 1.4rem;
+            color: var(--text-silver);
+            max-width: 700px;
+            margin-bottom: 5rem; /* ESPACIO AUMENTADO PARA EVITAR AMONTONAMIENTO */
+            font-weight: 400;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .hero-btn-group .btn {
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-weight: 900;
+            margin-right: 25px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 25px rgba(255, 49, 49, 0.3);
+            transition: 0.5s;
+        }
+        .btn-outline-white { border: 2px solid white; }
+        .btn-outline-white:hover { background: white; color: black !important; }
+
+        /* --- SECCIONES DE CONTENIDO (HU02) --- */
+        .section-padding { padding: 140px 0; }
+        .section-title { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900; margin-bottom: 40px; }
+        
+        .img-featured {
+            border-radius: 40px;
+            border: 1px solid #333;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            transition: 0.6s;
+        }
+        .img-featured:hover { transform: scale(1.02); }
+
+        .glass-card {
+            background: var(--surface-gray);
+            border: 1px solid #222;
+            padding: 50px;
+            border-radius: 35px;
+            height: 100%;
+        }
+
+        /* --- DIRECTORIO DE APOYO (HU03) --- */
+        .dir-card {
+            background: #0a0a0a;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #1a1a1a;
+            transition: 0.4s;
+        }
+        .dir-card:hover { border-color: var(--primary-red); transform: translateY(-10px); }
+        .icon-box {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        /* --- FORMULARIO (HU04) --- */
+        .form-control, .form-select {
+            background: #111 !important;
+            border: 1px solid #333 !important;
+            padding: 18px !important;
+            border-radius: 15px !important;
+            margin-bottom: 20px;
+        }
+        .form-control:focus { border-color: var(--primary-red) !important; box-shadow: none !important; }
+        label { font-weight: 700; margin-bottom: 10px; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* --- PANEL ADMIN (HU05) --- */
+        .admin-wrap {
+            background: #000;
+            border: 2px solid #222;
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: 0 0 100px rgba(255, 49, 49, 0.05);
+        }
+        .stat-box {
+            background: #080808;
+            padding: 30px;
+            border-radius: 20px;
+            border-bottom: 4px solid var(--primary-red);
+        }
+        .chart-container {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            padding: 20px;
+            background: #050505;
+            border-radius: 20px;
+            border: 1px solid #111;
+        }
+        .bar { width: 100%; background: var(--primary-red); border-radius: 8px 8px 0 0; position: relative; }
+        .bar:hover { background: var(--accent-cyan); }
+
+        /* --- FOOTER --- */
+        footer { border-top: 1px solid #1a1a1a; padding: 100px 0; background: #000; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-2" href="#">MET<span class="text-danger">CONTROL</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Portal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#neuro">Neurociencia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ayuda">Directorio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reporte">Asistencia</a></li>
+                    <li class="nav-item ms-lg-4"><a class="btn btn-danger rounded-pill px-4" href="#admin">DASHBOARD</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <div id="hero" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('https://www.valenciaadicciones.es/wp-content/uploads/cristal-metanfetamina-alfa-pvp-768x432.jpg')">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption container">
+                        <h1 class="hero-title">PROTOCOLOS DE<br><span>PREVENCIÓN.</span></h1>
+                        <p class="hero-description">Sistema global de monitoreo y respuesta técnica ante el impacto neurobiológico de la metanfetamina en la salud pública.</p>
+                        <div class="hero-btn-group">
+                            <a href="#neuro" class="btn btn-danger">Análisis de Riesgo</a>
+                            <a href="https://www.who.int/es" target="_blank" class="btn btn-outline-white">Documentación OMS</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=2070')">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption container">
+                        <h1 class="hero-title">RESPUESTA<br><span>INMEDIATA.</span></h1>
+                        <p class="hero-description">Geolocalización de centros de rehabilitación certificados y soporte psicológico en tiempo real para situaciones críticas.</p>
+                        <div class="hero-btn-group">
+                            <a href="#ayuda" class="btn btn-danger">Buscar Centros</a>
+                            <a href="http://googleusercontent.com/maps.google.com/8" target="_blank" class="btn btn-outline-white">Mapa Interactivo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="neuro" class="section-padding container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5">
+                <h6 class="text-danger fw-bold mb-3"><i class="fa-solid fa-microscope me-2"></i> REPORTE CIENTÍFICO 2026</h6>
+                <h2 class="section-title">El Colapso<br>Sináptico</h2>
+                <p class="fs-5 mb-4">La metanfetamina actúa como un potente agonista de dopamina, provocando una liberación hasta 10 veces superior a la natural. Este estrés neuroquímico resulta en la muerte prematura de neuronas en el estriado.</p>
+                <p class="opacity-75 mb-5">El daño se manifiesta en la pérdida irreversible de transportadores de dopamina, lo que incapacita al individuo para sentir placer de forma natural, induciendo cuadros de depresión severa y psicosis.</p>
+                <a href="https://nida.nih.gov/es" target="_blank" class="btn btn-outline-danger py-3 px-5 rounded-pill">VER FUENTES NIDA</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2071" class="img-featured img-fluid" alt="Cerebro Humano">
+            </div>
+        </div>
+    </section>
+
+    <section id="ayuda" class="section-padding bg-black">
+        <div class="container text-center mb-5">
+            <h2 class="display-4 fw-black">CENTROS DE APOYO</h2>
+            <p class="fs-5 opacity-75">Conexión directa con organismos internacionales y locales.</p>
+        </div>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="dir-card">
+                        <i class="fa-solid fa-phone-flip icon-box"></i>
+                        <h4 class="mb-3">Línea de Vida</h4>
+                        <p class="small mb-4">Soporte emocional y médico las 24 horas del día de forma gratuita.</p>
+                        <a href="https://www.gob.mx/salud/conadic" target="_blank" class="btn btn-danger w-100 rounded-pill">Llamar Ahora</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dir-card border-danger">
+                        <i class="fa-solid fa-hospital icon-box"></i>
+                        <h4 class="mb-3">Clínicas Especializadas</h4>
+                        <p class="small mb-4">Red de centros certificados para la desintoxicación y tratamiento residencial.</p>
+                        <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn btn-danger w-100 rounded-pill">Ver Mapas</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dir-card">
+                        <i class="fa-solid fa-people-roof icon-box"></i>
+                        <h4 class="mb-3">Grupos de Apoyo</h4>
+                        <p class="small mb-4">Sesiones presenciales y virtuales de Narcóticos Anónimos a nivel mundial.</p>
+                        <a href="https://www.na.org.mx/" target="_blank" class="btn btn-danger w-100 rounded-pill">Encontrar Grupo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reporte" class="section-padding container">
+        <div class="admin-wrap">
+            <div class="row g-5">
+                <div class="col-md-5">
+                    <h2 class="section-title fs-2">Solicitud de Intervención</h2>
+                    <p class="mb-5">Tu información es enviada a través de un canal encriptado de punto a punto. Este formulario es para solicitar orientación médica técnica o reporte de crisis.</p>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070" class="img-fluid rounded-4 opacity-50" alt="Cyber Security">
+                </div>
+                <div class="col-md-7 border-start border-secondary ps-md-5">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Identificador / Alias</label>
+                                <input type="text" class="form-control" placeholder="Ej. Usuario-XP">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Email de Respuesta</label>
+                                <input type="email" class="form-control" placeholder="seguro@mail.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>Nivel de Urgencia</label>
+                            <select class="form-select">
+                                <option>Informativo</option>
+                                <option>Urgencia Médica</option>
+                                <option>Asistencia Familiar</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label>Detalle de la situación</label>
+                            <textarea class="form-control" rows="5" placeholder="Escribe aquí de forma confidencial..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 py-3 fw-black">PROCESAR SOLICITUD ENCRIPTADA</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin" class="section-padding container">
+        <div class="admin-wrap">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="m-0">COMMAND DASHBOARD</h2>
+                <span class="badge bg-danger p-2 px-4 rounded-pill">LIVE ANALYTICS</span>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="stat-box text-center">
+                        <p class="small text-danger fw-bold">SOLICITUDES</p>
+                        <h2 class="m-0 fw-black">4,502</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box text-center">
+                        <p class="small text-danger fw-bold">CASOS ACTIVOS</p>
+                        <h2 class="m-0 fw-black">128</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box text-center">
+                        <p class="small text-danger fw-bold">SLA RESPUESTA</p>
+                        <h2 class="m-0 fw-black">14min</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box text-center">
+                        <p class="small text-danger fw-bold">SISTEMA</p>
+                        <h2 class="m-0 fw-black text-success">UP</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <h5 class="mb-4">MÉTRICAS DE INCIDENCIA MENSUAL (HU05)</h5>
+                <div class="chart-container">
+                    <div class="bar" style="height: 30%;"></div>
+                    <div class="bar" style="height: 50%;"></div>
+                    <div class="bar" style="height: 90%;"></div>
+                    <div class="bar" style="height: 65%;"></div>
+                    <div class="bar" style="height: 40%;"></div>
+                    <div class="bar" style="height: 100%;"></div>
+                    <div class="bar" style="height: 75%;"></div>
+                    <div class="bar" style="height: 55%;"></div>
+                </div>
+            </div>
+
+            <div class="bg-dark p-4 rounded-4 border border-secondary d-flex align-items-center justify-content-between">
+                <p class="m-0 small fw-bold"><i class="fa-solid fa-sync fa-spin me-2 text-danger"></i> SINCRONIZANDO BASE DE DATOS GLOBAL...</p>
+                <button class="btn btn-sm btn-outline-light">RECARGAR DATA</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <h2 class="fw-black fs-1 mb-4">MET<span class="text-danger">CONTROL</span></h2>
+            <div class="d-flex justify-content-center gap-5 mb-5 fs-4">
+                <a href="#" class="text-white"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="text-white"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <p class="small opacity-50 mb-0">© 2026 MET-CONTROL PLATFORM | GLOBAL HEALTH SECURITY PROTOCOL ACTIVATED</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
